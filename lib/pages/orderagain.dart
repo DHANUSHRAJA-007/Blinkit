@@ -7,13 +7,16 @@ class Orderagain extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
+
     return Material(
       child: SingleChildScrollView(
         child: Column(
           children: [
             // 🔹 HEADER (NO SCROLL)
             Container(
-              height: 230,
+              height: height * 0.31,
               decoration: const BoxDecoration(
                 image: DecorationImage(
                   image: AssetImage("effect2.png"),
@@ -22,8 +25,9 @@ class Orderagain extends StatelessWidget {
               ),
               child: Stack(
                 children: [
-                  const Positioned(
-                    left: 10,
+                  Positioned(
+                    top: height * 0.01,
+                    left: width * 0.02,
                     child: Text(
                       "Blinkit in",
                       style: TextStyle(
@@ -32,21 +36,21 @@ class Orderagain extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const Positioned(
-                    left: 10,
-                    top: 20,
+                  Positioned(
+                    left: width * 0.01,
+                    top: height * 0.03,
                     child: Text(
                       "10 minutes",
                       style: TextStyle(
-                        fontSize: 30,
+                        fontSize: width * 0.083,
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                   Positioned(
-                    left: 10,
-                    top: 65,
+                    left: width * 0.02,
+                    top: height * 0.095,
                     child: Row(
                       children: [
                         InkWell(
@@ -64,16 +68,20 @@ class Orderagain extends StatelessWidget {
                           child: Icon(
                             Icons.arrow_drop_down,
                             color: Colors.white,
-                            size: 20,
+                            size: width * 0.055,
                           ),
                         ),
                       ],
                     ),
                   ),
-                  const Positioned(top: 100, left: 20, child: Findbar()),
                   Positioned(
-                    top: 40,
-                    left: 400,
+                    top: height * 0.14, // 100
+                    left: width * 0.05,
+                    child: Findbar(),
+                  ),
+                  Positioned(
+                    top: height * 0.05,
+                    right: width * 0.18,
                     child: InkWell(
                       onTap: () {},
                       child: CircleAvatar(
@@ -85,8 +93,8 @@ class Orderagain extends StatelessWidget {
                     ),
                   ),
                   Positioned(
-                    top: 40,
-                    left: 450,
+                    top: height * 0.05,
+                    right: width * 0.06,
                     child: InkWell(
                       onTap: () {},
                       child: CircleAvatar(
@@ -109,7 +117,10 @@ class Orderagain extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 10, left: 18.0),
+                    padding: EdgeInsets.only(
+                      top: height * 0.0125, // was 10
+                      left: width * 0.02,
+                    ),
                     child: Text(
                       "Bestsellers",
                       style: TextStyle(
@@ -119,9 +130,8 @@ class Orderagain extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 10.0),
+                    padding: EdgeInsets.only(left: width * 0.02),
                     child: Row(
-                      spacing: 10,
                       children: [
                         Pricecard(
                           image:
@@ -151,9 +161,8 @@ class Orderagain extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 10.0),
+                    padding: EdgeInsets.only(left: width * 0.02),
                     child: Row(
-                      spacing: 10,
                       children: [
                         Pricecard(
                           image:
@@ -183,9 +192,8 @@ class Orderagain extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 10.0),
+                    padding: EdgeInsets.only(left: width * 0.02),
                     child: Row(
-                      spacing: 10,
                       children: [
                         Pricecard(
                           image:
@@ -215,9 +223,8 @@ class Orderagain extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 10.0),
+                    padding: EdgeInsets.only(left: width * 0.02),
                     child: Row(
-                      spacing: 10,
                       children: [
                         Pricecard(
                           image:
@@ -250,7 +257,7 @@ class Orderagain extends StatelessWidget {
               ),
             ),
             Container(
-              height: 250,
+              height: height * 0.3125,
               color: const Color.fromARGB(163, 189, 197, 201),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -259,7 +266,7 @@ class Orderagain extends StatelessWidget {
                     text: TextSpan(
                       style: TextStyle(
                         color: Colors.blueGrey,
-                        fontSize: 60,
+                        fontSize: width * 0.1667,
                         fontWeight: FontWeight.bold,
                       ),
                       text: "India's last",
@@ -272,11 +279,15 @@ class Orderagain extends StatelessWidget {
                         "minute app",
                         style: TextStyle(
                           color: Colors.blueGrey,
-                          fontSize: 60,
+                          fontSize: width * 0.1667,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      Icon(Icons.favorite, color: Colors.pink, size: 50),
+                      Icon(
+                        Icons.favorite,
+                        color: Colors.pink,
+                        size: width * 0.1389,
+                      ),
                     ],
                   ),
                 ],

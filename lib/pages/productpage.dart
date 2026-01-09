@@ -3,8 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
-import '../cart_provider.dart'; 
-
+import '../cart_provider.dart';
 
 class Productpage extends StatefulWidget {
   const Productpage({super.key});
@@ -52,6 +51,7 @@ class _ProductpageState extends State<Productpage> {
                                 height: 40,
                                 width: 40,
                                 decoration: BoxDecoration(
+                                  // ignore: deprecated_member_use
                                   color: Colors.white.withOpacity(0.8),
                                   shape: BoxShape.circle,
                                 ),
@@ -61,65 +61,65 @@ class _ProductpageState extends State<Productpage> {
                               ),
                             ),
                           ),
-                          Row(
-                            spacing: 10,
-                            children: [
-                              InkWell(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(30),
-                                ),
-                                onTap: () {},
-                                child: Container(
-                                  height: 40,
-                                  width: 40,
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.8),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Center(
-                                    child: Icon(
-                                      size: 30,
-                                      Icons.favorite_border,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              InkWell(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(30),
-                                ),
-                                onTap: () {},
-                                child: Container(
-                                  height: 40,
-                                  width: 40,
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.8),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Center(
-                                    child: Icon(size: 30, Icons.search),
-                                  ),
-                                ),
-                              ),
-                              InkWell(
-                                borderRadius: BorderRadius.all(
-                                  Radius.circular(30),
-                                ),
-                                onTap: () {},
-                                child: Container(
-                                  height: 40,
-                                  width: 40,
-                                  decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.8),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Center(
-                                    child: Icon(size: 30, Icons.ios_share),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
+                          // Row(
+                          //   spacing: 10,
+                          //   children: [
+                          //     InkWell(
+                          //       borderRadius: BorderRadius.all(
+                          //         Radius.circular(30),
+                          //       ),
+                          //       onTap: () {},
+                          //       child: Container(
+                          //         height: 40,
+                          //         width: 40,
+                          //         decoration: BoxDecoration(
+                          //           color: Colors.white.withOpacity(0.8),
+                          //           shape: BoxShape.circle,
+                          //         ),
+                          //         child: Center(
+                          //           child: Icon(
+                          //             size: 30,
+                          //             Icons.favorite_border,
+                          //           ),
+                          //         ),
+                          //       ),
+                          //     ),
+                          //     InkWell(
+                          //       borderRadius: BorderRadius.all(
+                          //         Radius.circular(30),
+                          //       ),
+                          //       onTap: () {},
+                          //       child: Container(
+                          //         height: 40,
+                          //         width: 40,
+                          //         decoration: BoxDecoration(
+                          //           color: Colors.white.withOpacity(0.8),
+                          //           shape: BoxShape.circle,
+                          //         ),
+                          //         child: Center(
+                          //           child: Icon(size: 30, Icons.search),
+                          //         ),
+                          //       ),
+                          //     ),
+                          //     InkWell(
+                          //       borderRadius: BorderRadius.all(
+                          //         Radius.circular(30),
+                          //       ),
+                          //       onTap: () {},
+                          //       child: Container(
+                          //         height: 40,
+                          //         width: 40,
+                          //         decoration: BoxDecoration(
+                          //           color: Colors.white.withOpacity(0.8),
+                          //           shape: BoxShape.circle,
+                          //         ),
+                          //         child: Center(
+                          //           child: Icon(size: 30, Icons.ios_share),
+                          //         ),
+                          //       ),
+                          //     ),
+                          //   ],
+                          // ),
                         ],
                       ),
                       Container(
@@ -349,7 +349,7 @@ class _ProductpageState extends State<Productpage> {
                                   ),
 
                                   Padding(
-                                    padding: const EdgeInsets.only(left: 140.0),
+                                    padding: const EdgeInsets.only(left: 60.0),
                                     child: InkWell(
                                       onTap: () {
                                         context.read<CartProvider>().addToCart({
@@ -410,8 +410,7 @@ class _ProductpageState extends State<Productpage> {
             child: Center(
               child: GestureDetector(
                 onTap: () {
-                 Get.to( Cartpage()
-                  );
+                  Get.to(Cartpage());
                 },
                 child: AnimatedOpacity(
                   opacity: showPopup ? 1 : 0,

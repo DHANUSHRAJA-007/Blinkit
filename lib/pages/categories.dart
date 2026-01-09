@@ -18,8 +18,7 @@ class Categories extends StatelessWidget {
           children: [
             // 🔹 HEADER (NO SCROLL)
             Container(
-              height: height * 0.2875, // 230
-
+              height: height * 0.31,
               decoration: const BoxDecoration(
                 image: DecorationImage(
                   image: AssetImage("effect2.png"),
@@ -29,7 +28,8 @@ class Categories extends StatelessWidget {
               child: Stack(
                 children: [
                   Positioned(
-                    left: width * 0.0278,
+                    top: height * 0.01,
+                    left: width * 0.02,
                     child: Text(
                       "Blinkit in",
                       style: TextStyle(
@@ -39,21 +39,20 @@ class Categories extends StatelessWidget {
                     ),
                   ),
                   Positioned(
-                    left: width * 0.0278,
-                    top: height * 0.025,
+                    left: width * 0.01,
+                    top: height * 0.03,
                     child: Text(
                       "10 minutes",
                       style: TextStyle(
-                        fontSize: 30,
+                        fontSize: width * 0.083,
                         color: Colors.white,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                   ),
                   Positioned(
-                    left: width * 0.0278,
-                    top: height * 0.081,
-
+                    left: width * 0.02,
+                    top: height * 0.095,
                     child: Row(
                       children: [
                         InkWell(
@@ -71,20 +70,20 @@ class Categories extends StatelessWidget {
                           child: Icon(
                             Icons.arrow_drop_down,
                             color: Colors.white,
-                            size: width * 0.0556,
+                            size: width * 0.055,
                           ),
                         ),
                       ],
                     ),
                   ),
                   Positioned(
-                    top: height * 0.125, // 100
-                    left: width * 0.04,
+                    top: height * 0.14, // 100
+                    left: width * 0.05,
                     child: Findbar(),
                   ),
                   Positioned(
-                    top: height * 0.05, // 40
-                    right: width * 0.20,
+                    top: height * 0.05,
+                    right: width * 0.18,
                     child: InkWell(
                       onTap: () {},
                       child: CircleAvatar(
@@ -97,7 +96,7 @@ class Categories extends StatelessWidget {
                   ),
                   Positioned(
                     top: height * 0.05,
-                    right: width * 0.08,
+                    right: width * 0.06,
                     child: InkWell(
                       onTap: () {},
                       child: CircleAvatar(

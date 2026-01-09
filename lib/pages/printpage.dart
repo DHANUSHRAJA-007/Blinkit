@@ -7,6 +7,8 @@ class Printpage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final height = MediaQuery.of(context).size.height;
+    final width = MediaQuery.of(context).size.width;
     return Material(
       color: const Color.fromARGB(255, 241, 239, 220),
       child: SingleChildScrollView(
@@ -16,7 +18,7 @@ class Printpage extends StatelessWidget {
               children: [
                 // 🔹 HEADER (NO SCROLL)
                 Container(
-                  height: 230,
+                  height: height * 0.31,
                   decoration: const BoxDecoration(
                     image: DecorationImage(
                       image: AssetImage("effect2.png"),
@@ -25,8 +27,9 @@ class Printpage extends StatelessWidget {
                   ),
                   child: Stack(
                     children: [
-                      const Positioned(
-                        left: 10,
+                      Positioned(
+                        top: height * 0.01,
+                        left: width * 0.02,
                         child: Text(
                           "Blinkit in",
                           style: TextStyle(
@@ -35,21 +38,21 @@ class Printpage extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const Positioned(
-                        left: 10,
-                        top: 20,
+                      Positioned(
+                        left: width * 0.01,
+                        top: height * 0.03,
                         child: Text(
                           "10 minutes",
                           style: TextStyle(
-                            fontSize: 30,
+                            fontSize: width * 0.083,
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                       ),
                       Positioned(
-                        left: 10,
-                        top: 65,
+                        left: width * 0.02,
+                        top: height * 0.095,
                         child: Row(
                           children: [
                             InkWell(
@@ -67,16 +70,20 @@ class Printpage extends StatelessWidget {
                               child: Icon(
                                 Icons.arrow_drop_down,
                                 color: Colors.white,
-                                size: 20,
+                                size: width * 0.055,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const Positioned(top: 100, left: 20, child: Findbar()),
                       Positioned(
-                        top: 40,
-                        left: 400,
+                        top: height * 0.14, // 100
+                        left: width * 0.05,
+                        child: Findbar(),
+                      ),
+                      Positioned(
+                        top: height * 0.05,
+                        right: width * 0.18,
                         child: InkWell(
                           onTap: () {},
                           child: CircleAvatar(
@@ -93,8 +100,8 @@ class Printpage extends StatelessWidget {
                         ),
                       ),
                       Positioned(
-                        top: 40,
-                        left: 450,
+                        top: height * 0.05,
+                        right: width * 0.06,
                         child: InkWell(
                           onTap: () {},
                           child: CircleAvatar(
@@ -114,7 +121,7 @@ class Printpage extends StatelessWidget {
               ],
             ),
             SizedBox(
-              height: 150,
+              height: height * 0.26,
               child: Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -123,14 +130,15 @@ class Printpage extends StatelessWidget {
                     Text(
                       "Print Store",
                       style: TextStyle(
-                        fontSize: 40,
+                        fontSize: width * 0.11,
                         fontWeight: FontWeight.bold,
-                        decorationThickness: 40,
                       ),
                     ),
-                    Text(
-                      "Blinkit ensures secure prints at every stage",
-                      style: TextStyle(fontSize: 20),
+                    Center(
+                      child: Text(
+                        "Blinkit ensures secure prints at every stage",
+                        style: TextStyle(fontSize: width * 0.05),
+                      ),
                     ),
                   ],
                 ),
@@ -138,54 +146,64 @@ class Printpage extends StatelessWidget {
             ),
             Container(
               color: Colors.white,
-              height: 200,
+              height: height * 0.3,
+
               child: Row(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.all(8.0),
+                    padding: EdgeInsets.all(width * 0.02),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           "Documents",
                           style: TextStyle(
-                            fontSize: 25,
+                            fontSize: width * 0.07,
                             fontWeight: FontWeight.bold,
                             decorationThickness: 40,
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(left: 8.0),
+                          padding: EdgeInsets.only(left: width * 0.02),
                           child: Column(
                             spacing: 6,
                             children: [
                               Row(
                                 spacing: 10,
                                 children: [
-                                  Icon(Icons.star_rate_sharp, size: 15),
+                                  Icon(
+                                    Icons.star_rate_sharp,
+                                    size: width * 0.04,
+                                  ),
                                   Text(
                                     "Price starting at ₹3/page",
-                                    style: TextStyle(fontSize: 15),
+                                    style: TextStyle(fontSize: width * 0.04),
                                   ),
                                 ],
                               ),
                               Row(
                                 spacing: 10,
                                 children: [
-                                  Icon(Icons.star_rate_sharp, size: 15),
+                                  Icon(
+                                    Icons.star_rate_sharp,
+                                    size: width * 0.04,
+                                  ),
                                   Text(
                                     "Price starting at ₹3/page",
-                                    style: TextStyle(fontSize: 15),
+                                    style: TextStyle(fontSize: width * 0.04),
                                   ),
                                 ],
                               ),
                               Row(
                                 spacing: 10,
                                 children: [
-                                  Icon(Icons.star_rate_sharp, size: 15),
+                                  Icon(
+                                    Icons.star_rate_sharp,
+                                    size: width * 0.04,
+                                  ),
                                   Text(
                                     "Price starting at ₹3/page",
-                                    style: TextStyle(fontSize: 15),
+                                    style: TextStyle(fontSize: width * 0.04),
                                   ),
                                 ],
                               ),
@@ -193,12 +211,15 @@ class Printpage extends StatelessWidget {
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.only(top: 12.0, left: 8),
+                          padding: EdgeInsets.only(
+                            top: height * 0.015,
+                            left: width * 0.02,
+                          ),
                           child: InkWell(
                             onTap: () {},
                             child: Container(
-                              height: 40,
-                              width: 120,
+                              height: height * 0.05, // 40
+                              width: width * 0.33,
                               decoration: BoxDecoration(
                                 color: const Color.fromARGB(255, 67, 133, 69),
                                 borderRadius: BorderRadius.all(
@@ -210,7 +231,7 @@ class Printpage extends StatelessWidget {
                                   "Upload Files",
                                   style: TextStyle(
                                     color: Colors.white,
-                                    fontSize: 15,
+                                    fontSize: width * 0.04,
                                   ),
                                 ),
                               ),
@@ -221,10 +242,10 @@ class Printpage extends StatelessWidget {
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 30.0),
+                    padding: EdgeInsets.only(left: width * 0.015),
                     child: Image.network(
-                      height: 180,
-                      width: 180,
+                      height: height * 0.18, // 180
+                      width: height * 0.18,
                       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwK9Twe-He07w8wnyfdW6dH5WPMH2VD1vP9g&s",
                     ),
                   ),
@@ -236,19 +257,21 @@ class Printpage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 10, left: 18.0),
+                    padding: EdgeInsets.only(
+                      top: height * 0.0125, // 10
+                      left: width * 0.05,
+                    ),
                     child: Text(
                       "Top Deals",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
-                        fontSize: 20,
+                        fontSize: width * 0.0556,
                       ),
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 10.0),
+                    padding: EdgeInsets.only(left: width * 0.0278),
                     child: Row(
-                      spacing: 5,
                       children: [
                         Pricecard(
                           image:
@@ -285,19 +308,21 @@ class Printpage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 10, left: 18.0),
+                    padding: EdgeInsets.only(
+                      top: height * 0.0125, // 10
+                      left: width * 0.05,
+                    ),
                     child: Text(
                       "Top Deals",
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
-                        fontSize: 20,
+                        fontSize: width * 0.0556,
                       ),
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left: 10.0),
+                    padding: EdgeInsets.only(left: width * 0.0278),
                     child: Row(
-                      spacing: 5,
                       children: [
                         Pricecard(
                           image:
